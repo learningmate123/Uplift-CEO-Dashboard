@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uplift Education | CEO Executive Decision Intelligence Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#002F6C; --blue:#0066B3; --gold:#F2A900; --light:#F5F7FA; --white:#FFFFFF;
+    --ink:#1B2733; --muted:#5A6B7B; --border:#E3E8EF;
+    --green:#1E9E5A; --amber:#D98E04; --red:#C0392B; --teal:#0A8F8F; --purple:#6C4FA0;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(0,47,108,0.08), 0 2px 6px rgba(0,47,108,0.06);
+    --shadow-hover:0 14px 32px rgba(0,47,108,0.14), 0 4px 10px rgba(0,47,108,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Segoe UI", Arial, sans-serif;background:var(--light);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  ::-webkit-scrollbar{height:8px;width:8px;}
+  ::-webkit-scrollbar-thumb{background:#C7D3E0;border-radius:8px;}
+
+  header.topnav{position:sticky;top:0;z-index:200;background:linear-gradient(135deg,var(--navy) 0%,#013a80 100%);color:var(--white);box-shadow:0 4px 14px rgba(0,0,0,0.18);}
+  .topnav-inner{max-width:1560px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:18px;flex-shrink:0;}
+  .brand-text h1{margin:0;font-size:16px;font-weight:700;}
+  .brand-text p{margin:0;font-size:11px;color:#CFE0F5;letter-spacing:.3px;}
+  .topnav-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+  .topnav-controls select{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:7px 10px;font-size:12px;font-family:inherit;cursor:pointer;outline:none;}
+  .topnav-controls select:hover{background:rgba(255,255,255,.16);}
+  .topnav-controls option{color:var(--ink);}
+  .year-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.3px;}
+  .btn-export{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:filter .15s ease;}
+  .btn-export:hover{filter:brightness(1.06);}
+  .toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:12.5px;box-shadow:var(--shadow-hover);z-index:999;opacity:0;transform:translateY(10px);transition:opacity .25s ease, transform .25s ease;}
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  .hero{max-width:1560px;margin:0 auto;padding:26px 26px 4px;}
+  .hero h2{margin:0 0 4px;color:var(--navy);font-size:25px;font-weight:800;}
+  .hero .sub{margin:0;color:var(--muted);font-size:13px;}
+  .hero .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .badge{display:inline-block;background:#FFF3DC;color:#8A5D00;border:1px solid #F2CE7A;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;}
+  .badge.info{background:#E9F2FC;color:var(--blue);border-color:#BEDBF5;}
+
+  .container{max-width:1560px;margin:0 auto;padding:16px 26px 60px;}
+  section.panel{margin-top:32px;}
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:3px solid var(--gold);padding-bottom:8px;}
+  .panel-head h3{margin:0;color:var(--navy);font-size:18px;font-weight:800;}
+  .panel-head span.hint{color:var(--muted);font-size:11.5px;}
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .18s ease, box-shadow .18s ease;}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+  .chart-card{padding:18px;}
+  .chart-card h4{margin:0 0 3px;color:var(--navy);font-size:13.5px;font-weight:700;}
+  .chart-card p.desc{margin:0 0 12px;font-size:11.5px;color:var(--muted);}
+  .chart-wrap{position:relative;width:100%;}
+  .h-300{height:300px;} .h-260{height:260px;} .h-220{height:220px;} .h-340{height:340px;}
+
+  .grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:1100px){.grid-3{grid-template-columns:repeat(2,1fr);} .grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:900px){.grid-2{grid-template-columns:1fr;}}
+  @media (max-width:640px){.grid-3{grid-template-columns:1fr;} .grid-4{grid-template-columns:1fr;}}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;}
+  .kpi-card{padding:15px 16px 14px;display:flex;flex-direction:column;gap:8px;}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;}
+  .kpi-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;}
+  .kpi-trend{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;}
+  .kpi-trend.up{color:var(--green);background:#E4F7EC;} .kpi-trend.down{color:var(--red);background:#FBEAE8;}
+  .kpi-value{font-size:22px;font-weight:800;color:var(--navy);line-height:1;}
+  .kpi-label{font-size:11.5px;color:var(--muted);font-weight:600;}
+
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+  .stat-box{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:11px 13px;}
+  .stat-box .val{font-size:18px;font-weight:800;color:var(--blue);}
+  .stat-box .lbl{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+
+  .table-scroll{overflow-x:auto;}
+  table.dt{width:100%;border-collapse:collapse;min-width:600px;font-size:12.5px;}
+  table.dt thead th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:11.5px;}
+  table.dt tbody td{padding:9px 12px;border-bottom:1px solid var(--border);}
+  table.dt tbody tr:nth-child(even){background:#FAFBFD;}
+  table.dt tbody tr:hover{background:#EEF4FB;}
+  .pill{padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;display:inline-block;}
+  .pill.green{background:#E4F7EC;color:var(--green);} .pill.amber{background:#FFF3DC;color:#8A5D00;} .pill.red{background:#FBEAE8;color:var(--red);} .pill.blue{background:#E9F2FC;color:var(--blue);}
+
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .dot.green{background:var(--green);} .dot.amber{background:var(--amber);} .dot.red{background:var(--red);}
+
+  .map-card{padding:18px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+  .map-svg-wrap{flex:0 0 300px;max-width:100%;}
+  .map-legend{flex:1;min-width:220px;}
+  .map-legend .stat-row{margin-bottom:14px;}
+  .map-legend p{font-size:12px;color:var(--muted);line-height:1.6;margin:0;}
+  .campus-dot{fill:var(--gold);stroke:var(--navy);stroke-width:1;animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{opacity:1;}50%{opacity:.55;}100%{opacity:1;}}
+  .city-dot{fill:#AEB9C7;}
+  .map-label{font-size:7.5px;fill:var(--navy);font-weight:700;font-family:'Segoe UI',Arial,sans-serif;}
+
+  .rank-badge{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;}
+  .rank-badge.first{background:var(--gold);color:var(--navy);}
+
+  .scorecard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .scorecard{padding:14px 16px;}
+  .scorecard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .scorecard-top .name{font-size:13.5px;font-weight:800;color:var(--navy);}
+  .scorecard-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--muted);}
+  .scorecard-metrics b{color:var(--ink);font-size:12px;}
+
+  table.heatmap{width:100%;border-collapse:separate;border-spacing:6px;min-width:640px;}
+  table.heatmap th{font-size:11px;color:var(--muted);font-weight:700;text-align:left;padding:4px 8px;}
+  table.heatmap td.rowlabel{font-weight:700;color:var(--navy);font-size:12.5px;padding:10px 12px;background:var(--light);border-radius:10px;white-space:nowrap;}
+  .heat-cell{border-radius:10px;padding:11px 8px;text-align:center;color:#fff;font-weight:800;font-size:12.5px;min-width:76px;}
+
+  .gauge-box{position:relative;width:200px;height:130px;margin:0 auto;}
+  .gauge-center{position:absolute;left:0;right:0;bottom:2px;text-align:center;}
+  .gauge-center .num{font-size:24px;font-weight:800;color:var(--navy);}
+  .gauge-center .lbl{font-size:10.5px;color:var(--muted);font-weight:600;}
+
+  .treemap{display:flex;flex-wrap:wrap;gap:6px;height:260px;}
+  .treemap-cell{border-radius:10px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;position:relative;overflow:hidden;}
+  .treemap-cell .tm-label{font-size:11.5px;}
+  .treemap-cell .tm-val{font-size:15px;font-weight:800;}
+
+  .insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;}
+  .insight-card{padding:15px 17px;display:flex;gap:12px;}
+  .insight-emoji{width:34px;height:34px;border-radius:10px;flex-shrink:0;background:#EAF2FB;display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .insight-title{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+  .insight-text{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:6px;}
+  .insight-action{font-size:10.5px;font-weight:700;color:var(--blue);background:#E9F2FC;display:inline-block;padding:2px 8px;border-radius:999px;}
+
+  .chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .chip-card{padding:14px 16px;display:flex;align-items:center;gap:10px;}
+  .chip-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#d99000);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--navy);flex-shrink:0;}
+  .chip-title{font-size:12px;font-weight:800;color:var(--navy);}
+  .chip-sub{font-size:10.5px;color:var(--muted);}
+
+  .board-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:980px){.board-grid{grid-template-columns:1fr;}}
+  .board-card{padding:16px 18px;}
+  .board-card h4{margin:0 0 10px;color:var(--navy);font-size:13.5px;font-weight:800;border-bottom:2px solid var(--gold);padding-bottom:6px;}
+  .board-card ul{margin:0;padding-left:18px;}
+  .board-card li{font-size:12px;margin-bottom:7px;line-height:1.4;color:var(--ink);}
+  .status-line{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--border);}
+  .status-line:last-child{border-bottom:none;}
+
+  footer{background:var(--navy);color:#CFE0F5;text-align:center;padding:22px 20px;font-size:11.5px;line-height:1.7;}
+  footer strong{color:#fff;}
+
+  /* ============ NEW: AI Copilot / Glassmorphism band ============ */
+  .ai-band{background:linear-gradient(135deg,var(--navy) 0%,#0a4488 55%,var(--blue) 100%);padding:30px 26px 38px;position:relative;overflow:hidden;}
+  .ai-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(242,169,0,0.18),transparent 45%),radial-gradient(circle at 85% 80%,rgba(255,255,255,0.10),transparent 40%);pointer-events:none;}
+  .ai-band-inner{max-width:1560px;margin:0 auto;position:relative;z-index:1;}
+  .ai-band-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .ai-pulse-dot{width:9px;height:9px;border-radius:50%;background:#4CD97B;box-shadow:0 0 0 0 rgba(76,217,123,.6);animation:pulseDot 1.8s infinite;}
+  @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(76,217,123,.55);}70%{box-shadow:0 0 0 9px rgba(76,217,123,0);}100%{box-shadow:0 0 0 0 rgba(76,217,123,0);}}
+  .ai-band-head h3{margin:0;color:#fff;font-size:19px;font-weight:800;}
+  .ai-band-head span.tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;}
+  .glass{background:rgba(255,255,255,0.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.24);border-radius:var(--radius);box-shadow:0 16px 40px rgba(0,0,0,0.22);color:#fff;}
+  .ai-copilot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;}
+  @media (max-width:980px){.ai-copilot-grid{grid-template-columns:1fr;}}
+  .ai-copilot-grid .glass{padding:20px 22px;}
+  .health-row{display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap;}
+  .health-ring-wrap{position:relative;width:110px;height:110px;flex-shrink:0;}
+  .health-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .health-ring-center .num{font-size:24px;font-weight:800;color:#fff;}
+  .health-ring-center .lbl{font-size:9px;color:rgba(255,255,255,.75);font-weight:700;}
+  .health-summary p{margin:0 0 6px;font-size:12.5px;color:rgba(255,255,255,.88);line-height:1.55;}
+  .ai-sublist{margin:14px 0 0;}
+  .ai-sublist h5{margin:0 0 8px;font-size:12px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;}
+  .ai-sublist ul{margin:0;padding-left:0;list-style:none;}
+  .ai-sublist li{font-size:12px;color:rgba(255,255,255,.85);padding:5px 0 5px 18px;position:relative;line-height:1.4;}
+  .ai-sublist li::before{content:"›";position:absolute;left:2px;color:var(--gold);font-weight:800;}
+  .alert-chip{background:rgba(255,255,255,0.1);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:10px;}
+  .alert-chip.red{border-left-color:#ff8a7a;}
+  .alert-chip.amber{border-left-color:var(--gold);}
+  .alert-chip.blue{border-left-color:#8FCBFF;}
+  .alert-chip .a-title{font-size:11.5px;font-weight:800;color:#fff;margin-bottom:2px;}
+  .alert-chip .a-text{font-size:11px;color:rgba(255,255,255,.8);line-height:1.4;}
+
+  /* ============ NEW: SWOT ============ */
+  .swot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media (max-width:1100px){.swot-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.swot-grid{grid-template-columns:1fr;}}
+  .swot-card{padding:14px 16px;border-left:5px solid var(--border);}
+  .swot-card.s{border-left-color:var(--green);} .swot-card.w{border-left-color:var(--red);}
+  .swot-card.o{border-left-color:var(--blue);} .swot-card.t{border-left-color:var(--amber);}
+  .swot-card h5{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--navy);}
+  .swot-card ul{margin:0;padding-left:16px;}
+  .swot-card li{font-size:11.5px;color:var(--muted);margin-bottom:6px;line-height:1.4;}
+
+  /* ============ NEW: Progress bar ============ */
+  .progress-track{height:8px;border-radius:999px;background:var(--border);overflow:hidden;}
+  .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--gold));}
+
+  /* ============ NEW: Early warning cards ============ */
+  .warn-card{padding:14px 16px;}
+  .warn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .warn-top .name{font-size:12.5px;font-weight:800;color:var(--navy);}
+  .warn-top .conf{font-size:15px;font-weight:800;color:var(--red);}
+  .warn-sub{font-size:11px;color:var(--muted);margin-bottom:8px;}
+
+  /* ============ NEW: Scenario planning ============ */
+  .scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+  .scenario-card{padding:16px 18px;transition:box-shadow .2s ease, border-color .2s ease;}
+  .scenario-card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,169,0,0.18);}
+  .scenario-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;}
+  .scenario-title{font-size:13px;font-weight:800;color:var(--navy);}
+  .scenario-desc{font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+  .switch{position:relative;display:inline-block;width:40px;height:22px;flex-shrink:0;}
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;cursor:pointer;inset:0;background:#CBD5E1;border-radius:999px;transition:.2s;}
+  .slider::before{content:"";position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s;}
+  .switch input:checked + .slider{background:var(--navy);}
+  .switch input:checked + .slider::before{transform:translateX(18px);}
+  .net-effect-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px;}
+  .net-effect-bar .stat-box{background:linear-gradient(135deg,#EAF2FB,#F5F7FA);}
+
+  /* ============ NEW: Recommendation cards ============ */
+  .rec-card{padding:15px 17px;}
+  .rec-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;}
+  .rec-title{font-size:12.5px;font-weight:800;color:var(--navy);}
+  .roi-badge{background:#E4F7EC;color:var(--green);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .rec-text{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+  @media print{
+    .topnav-controls, .btn-export{display:none !important;}
+    header.topnav{position:static;}
+    body{background:#fff;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .card:hover{transform:none;}
+    section.panel{margin-top:18px;page-break-inside:avoid;}
+    .glass{background:#0a3d7a;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  }
+  @media (max-width:640px){
+    .hero h2{font-size:20px;} .kpi-value{font-size:19px;} .container{padding:12px 14px 46px;}
+    .grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">
+      <div class="brand-mark">UE</div>
+      <div class="brand-text">
+        <h1>Uplift Education</h1>
+        <p>CEO Executive Decision Intelligence Platform</p>
+      </div>
+    </div>
+    <div class="topnav-controls">
+      <span class="year-chip" id="currentYearChip">SY 2025-26</span>
+      <select id="f-campus" aria-label="Campus filter"></select>
+      <select id="f-year" aria-label="Year filter"></select>
+      <button class="btn-export" id="exportBtn">⬇ Export PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>CEO Executive Decision Intelligence Platform</h2>
+  <p class="sub">AI-powered network performance, financial health, risk, and strategic decision support for Uplift Education</p>
+  <div class="badge-row">
+    <span class="badge">Public information combined with synthetic data for demonstration.</span>
+    <span class="badge info">45 schools &middot; 20 campuses &middot; PreK&ndash;12 &middot; Dallas&ndash;Fort Worth</span>
+  </div>
+</div>
+
+<!-- ================= AI CEO COPILOT ================= -->
+<div class="ai-band">
+  <div class="ai-band-inner">
+    <div class="ai-band-head">
+      <span class="ai-pulse-dot"></span>
+      <h3>AI CEO Copilot &mdash; Morning Briefing</h3>
+      <span class="tag" id="briefingTimestamp">Generated today, 6:15 AM</span>
+    </div>
+    <div class="ai-copilot-grid">
+      <div class="glass">
+        <div class="health-row">
+          <div class="health-ring-wrap"><canvas id="chartHealthRing"></canvas>
+            <div class="health-ring-center"><div class="num">84</div><div class="lbl">NETWORK HEALTH</div></div>
+          </div>
+          <div class="health-summary">
+            <p><b>Overall status: Good, trending up.</b> Enrollment, graduation, and workforce readiness indicators are outperforming Texas charter peers. Two campuses require leadership attention and the math achievement gap remains the top academic priority.</p>
+          </div>
+        </div>
+        <div class="ai-sublist">
+          <h5>🏆 Top 5 Wins</h5>
+          <ul id="copilotWins"></ul>
+        </div>
+        <div class="ai-sublist">
+          <h5>⚠️ Top 5 Risks</h5>
+          <ul id="copilotRisks"></ul>
+        </div>
+        <div class="ai-sublist">
+          <h5>✅ Recommended CEO Actions</h5>
+          <ul id="copilotActions"></ul>
+        </div>
+      </div>
+      <div>
+        <div class="glass" style="padding:18px 20px;margin-bottom:16px;">
+          <h5 style="margin:0 0 10px;font-size:12.5px;font-weight:800;color:#fff;">Live Alerts</h5>
+          <div class="alert-chip amber"><div class="a-title">Budget Alert</div><div class="a-text">Facilities spend tracking 6% over budget for the current fiscal year.</div></div>
+          <div class="alert-chip red"><div class="a-title">Enrollment Alert</div><div class="a-text">Uplift Luna and Uplift Summit enrollment growth below 1% for two cycles.</div></div>
+          <div class="alert-chip blue"><div class="a-title">Academic Alert</div><div class="a-text">Math proficiency gap widened 9.8 points for economically disadvantaged students.</div></div>
+          <div class="alert-chip amber"><div class="a-title">Staffing Alert</div><div class="a-text">STEM and bilingual teacher vacancy risk elevated heading into SY 2026-27.</div></div>
+        </div>
+        <div class="glass" style="padding:18px 20px;">
+          <h5 style="margin:0 0 10px;font-size:12.5px;font-weight:800;color:#fff;">Upcoming Board Discussion Topics</h5>
+          <ul id="copilotBoardTopics" style="margin:0;padding-left:0;list-style:none;"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOP KPIs -->
+  <section class="panel" id="kpis">
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <!-- NETWORK OVERVIEW -->
+  <section class="panel">
+    <div class="panel-head"><h3>Network Overview</h3><span class="hint">20 campuses &middot; 45 schools &middot; PreK&ndash;12 &middot; Dallas&ndash;Fort Worth Metroplex</span></div>
+    <div class="grid-2">
+      <div class="card map-card">
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 300 300" width="100%" height="auto" role="img" aria-label="Illustrative map of Texas showing Uplift Education campus footprint in the Dallas-Fort Worth Metroplex">
+            <path d="M90,10 L150,10 L150,75 L235,95 L255,150 L235,205 L190,255 L150,285 L120,255 L95,235 L65,225 L45,150 L55,95 Z"
+                  fill="#EAF2FB" stroke="#BEDBF5" stroke-width="2"/>
+            <circle class="city-dot" cx="215" cy="195" r="3"></circle><text class="map-label" x="220" y="198">Houston</text>
+            <circle class="city-dot" cx="168" cy="180" r="3"></circle><text class="map-label" x="173" y="183">Austin</text>
+            <circle class="city-dot" cx="148" cy="205" r="3"></circle><text class="map-label" x="120" y="220">San Antonio</text>
+            <circle class="city-dot" cx="55" cy="120" r="3"></circle><text class="map-label" x="20" y="118">El Paso</text>
+            <g id="campusDots"></g>
+            <text class="map-label" x="150" y="72" font-size="9" fill="#002F6C">DFW Metroplex</text>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <div class="stat-row">
+            <div class="stat-box"><div class="val">20</div><div class="lbl">Campuses</div></div>
+            <div class="stat-box"><div class="val">45</div><div class="lbl">Schools</div></div>
+            <div class="stat-box"><div class="val">PreK&ndash;12</div><div class="lbl">Grade Span</div></div>
+            <div class="stat-box"><div class="val">6</div><div class="lbl">Cities Served</div></div>
+          </div>
+          <p>Uplift Education operates tuition-free public charter schools across the Dallas&ndash;Fort Worth Metroplex, serving a majority economically disadvantaged student population. Campus markers are illustrative of network footprint, not exact geocoding.</p>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h4>Enrollment Trend</h4>
+        <p class="desc">Network-wide enrollment, 6-year trend</p>
+        <div class="chart-wrap h-260"><canvas id="chartEnrollTrend"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITIVE BENCHMARK (EXPANDED) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Texas Competitive Intelligence</h3><span class="hint">Uplift vs. synthetic peer charter networks &mdash; IDEA, Harmony, KIPP Texas, YES Prep, ResponsiveEd</span></div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card chart-card">
+        <h4>Multi-Factor Comparison</h4>
+        <p class="desc">Normalized index (0&ndash;100) across 9 performance dimensions</p>
+        <div class="chart-wrap h-340"><canvas id="chartRadar"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Peer Ranking</h4>
+        <p class="desc">Composite performance rank among Texas charter networks</p>
+        <div class="table-scroll"><table class="dt" id="rankTable"></table></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card chart-card">
+        <h4>3-Year Enrollment Growth Trend</h4>
+        <p class="desc">Uplift vs. leading peer networks</p>
+        <div class="chart-wrap h-260"><canvas id="chartBenchTrend"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Per-Student Spending &amp; Operating Margin</h4>
+        <p class="desc">Uplift vs. peer average</p>
+        <div class="chart-wrap h-260"><canvas id="chartSpendMargin"></canvas></div>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h4>SWOT Summary</h4>
+      <p class="desc">AI-synthesized competitive position</p>
+      <div class="swot-grid">
+        <div class="card swot-card s"><h5>Strengths</h5><ul>
+          <li>100% college acceptance for 20+ consecutive years</li>
+          <li>Strong IB and career pathway differentiation</li>
+          <li>High employer partnership growth (+22% YoY)</li>
+        </ul></div>
+        <div class="card swot-card w"><h5>Weaknesses</h5><ul>
+          <li>Math proficiency trails top peer networks</li>
+          <li>Cost per student above Harmony and ResponsiveEd</li>
+          <li>Slower enrollment growth than IDEA</li>
+        </ul></div>
+        <div class="card swot-card o"><h5>Opportunities</h5><ul>
+          <li>Workforce Pell and E-W Framework alignment</li>
+          <li>AI Career Coach and skills passport expansion</li>
+          <li>Owned curriculum shift to reduce licensing cost</li>
+        </ul></div>
+        <div class="card swot-card t"><h5>Threats</h5><ul>
+          <li>Aggressive campus expansion by IDEA and KIPP Texas</li>
+          <li>State funding volatility and ESSER expiration</li>
+          <li>Rising STEM teacher competition for talent</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS PERFORMANCE -->
+  <section class="panel">
+    <div class="panel-head"><h3>Campus Performance</h3><span class="hint">Scorecards, heatmap, and network ranking</span></div>
+    <div class="scorecard-grid" id="scorecardGrid" style="margin-bottom:16px;"></div>
+    <div class="grid-2">
+      <div class="card heatmap-card" style="padding:18px;overflow-x:auto;">
+        <h4 style="margin:0 0 10px;color:var(--navy);font-size:13.5px;">Performance Heatmap</h4>
+        <table class="heatmap" id="campusHeatmap"></table>
+      </div>
+      <div class="card chart-card" style="padding:18px;">
+        <h4>Top Performing &amp; Needs Attention</h4>
+        <div id="topBottomLists" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMIC PERFORMANCE -->
+  <section class="panel">
+    <div class="panel-head"><h3>Academic Performance</h3><span class="hint">PK&ndash;12 proficiency by subject, year over year, vs. district comparison</span></div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Proficiency by Subject</h4>
+        <p class="desc">Reading, Math, Science, Social Studies, IB &mdash; Uplift vs. Texas district average</p>
+        <div class="chart-wrap h-300"><canvas id="chartAcademicSubjects"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>College &amp; Career Readiness Trend</h4>
+        <p class="desc">5-year year-over-year index trend</p>
+        <div class="chart-wrap h-300"><canvas id="chartReadinessTrend"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT GROWTH -->
+  <section class="panel">
+    <div class="panel-head"><h3>Student Growth</h3><span class="hint">Growth by grade band and subgroup, achievement gaps</span></div>
+    <div class="grid-3">
+      <div class="card chart-card"><h4>Growth by Grade Band</h4><p class="desc">Composite growth index</p><div class="chart-wrap h-260"><canvas id="chartGrowthGrade"></canvas></div></div>
+      <div class="card chart-card"><h4>Growth by Subgroup</h4><p class="desc">Econ. disadvantaged, ELL, SpEd, Gifted</p><div class="chart-wrap h-260"><canvas id="chartGrowthSubgroup"></canvas></div></div>
+      <div class="card chart-card"><h4>Achievement Gaps</h4><p class="desc">Percentage-point gap vs. network average</p><div class="chart-wrap h-260"><canvas id="chartGaps"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- GRADUATION -->
+  <section class="panel">
+    <div class="panel-head"><h3>Graduation</h3><span class="hint">Graduation, college outcomes, credentials and pathways</span></div>
+    <div class="badge info" style="margin-bottom:14px;">Public result (uplifteducation.org): Class of 2026 &mdash; 100% college acceptance, $107M in scholarships &amp; grants, 6,300+ acceptances, 75% first-generation college-bound</div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Graduation &amp; College Acceptance Trend</h4>
+        <p class="desc">5-year trend, network-wide</p>
+        <div class="chart-wrap h-300"><canvas id="chartGradTrend"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Credentials &amp; Pathways</h4>
+        <p class="desc">Industry certifications, IB completion, dual enrollment, career pathway completion</p>
+        <div class="chart-wrap h-300"><canvas id="chartCredPathway"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLLMENT FUNNEL -->
+  <section class="panel">
+    <div class="panel-head"><h3>Enrollment Funnel</h3><span class="hint">Leads through enrollment, yield and conversion</span></div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Funnel Stages, Current Year</h4>
+        <p class="desc">Leads &rarr; Applications &rarr; Lottery &rarr; Accepted &rarr; Registered &rarr; Enrolled</p>
+        <div class="chart-wrap h-300"><canvas id="chartFunnel"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>3-Year Funnel Trend</h4>
+        <p class="desc">Total leads vs. enrolled, plus yield %</p>
+        <div class="chart-wrap h-220"><canvas id="chartFunnelTrend"></canvas></div>
+        <div class="stat-row" style="margin-top:14px;">
+          <div class="stat-box"><div class="val" id="statYield">34.7%</div><div class="lbl">Yield (Enrolled / Leads)</div></div>
+          <div class="stat-box"><div class="val" id="statConversion">76.9%</div><div class="lbl">Conversion (Accepted &rarr; Enrolled)</div></div>
+          <div class="stat-box"><div class="val" id="statWaitlist">3,210</div><div class="lbl">Active Waitlist</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT RETENTION -->
+  <section class="panel">
+    <div class="panel-head"><h3>Student Retention</h3><span class="hint">Retention, churn, transfers/withdrawals, forecast</span></div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Retention Trend &amp; Forecast</h4>
+        <p class="desc">5-year actual, next-year AI-projected (dashed)</p>
+        <div class="chart-wrap h-300"><canvas id="chartRetentionTrend"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Withdrawal Reasons</h4>
+        <p class="desc">Share of total withdrawals, current year</p>
+        <div class="chart-wrap h-260"><canvas id="chartWithdrawReasons"></canvas></div>
+        <div class="stat-row" style="margin-top:12px;">
+          <div class="stat-box"><div class="val">1,240</div><div class="lbl">Transfers Out</div></div>
+          <div class="stat-box"><div class="val">860</div><div class="lbl">Withdrawals</div></div>
+          <div class="stat-box"><div class="val">8.4%</div><div class="lbl">Annual Churn</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER DASHBOARD -->
+  <section class="panel">
+    <div class="panel-head"><h3>Teacher Dashboard</h3><span class="hint">Headcount, retention, hiring pipeline, performance</span></div>
+    <div class="stat-row" style="margin-bottom:16px;">
+      <div class="stat-box"><div class="val">1,840</div><div class="lbl">Teacher Headcount</div></div>
+      <div class="stat-box"><div class="val">87.3%</div><div class="lbl">Retention Rate</div></div>
+      <div class="stat-box"><div class="val">62</div><div class="lbl">Open Vacancies</div></div>
+      <div class="stat-box"><div class="val">94.1%</div><div class="lbl">Fully Certified</div></div>
+      <div class="stat-box"><div class="val">31 hrs</div><div class="lbl">Avg. PD Hours / Teacher</div></div>
+      <div class="stat-box"><div class="val">3.8%</div><div class="lbl">Absenteeism Rate</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card chart-card"><h4>Retention Trend</h4><p class="desc">5-year teacher retention</p><div class="chart-wrap h-260"><canvas id="chartTeacherRetention"></canvas></div></div>
+      <div class="card chart-card"><h4>Hiring Pipeline</h4><p class="desc">Current cycle, applicants to hires</p><div class="chart-wrap h-260"><canvas id="chartHiringPipeline"></canvas></div></div>
+      <div class="card chart-card"><h4>Performance Distribution</h4><p class="desc">Network-wide evaluation ratings</p><div class="chart-wrap h-260"><canvas id="chartTeacherPerf"></canvas></div></div>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card chart-card">
+        <h4>Top-Performing Educators</h4>
+        <div class="table-scroll"><table class="dt" id="topTeachersTable"></table></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Retention Risk Watch List</h4>
+        <div class="table-scroll"><table class="dt" id="riskTeachersTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT SUCCESS -->
+  <section class="panel">
+    <div class="panel-head"><h3>Student Success</h3><span class="hint">Attendance, behavior, interventions, MTSS</span></div>
+    <div class="grid-3">
+      <div class="card chart-card"><h4>Attendance Trend</h4><p class="desc">5-year daily attendance rate</p><div class="chart-wrap h-260"><canvas id="chartAttendance"></canvas></div></div>
+      <div class="card chart-card"><h4>MTSS Tier Distribution</h4><p class="desc">Multi-tiered system of supports</p><div class="chart-wrap h-260"><canvas id="chartMTSS"></canvas></div></div>
+      <div class="card chart-card" style="padding:18px;">
+        <h4>Graduation Risk (AI Early Warning)</h4>
+        <p class="desc">Seniors flagged for intervention</p>
+        <div class="gauge-box"><canvas id="chartRiskGauge"></canvas><div class="gauge-center"><div class="num" id="riskGaugeNum">7.3%</div><div class="lbl">At Risk</div></div></div>
+        <div class="stat-row" style="margin-top:10px;">
+          <div class="stat-box"><div class="val">612</div><div class="lbl">Students Flagged</div></div>
+          <div class="stat-box"><div class="val">86%</div><div class="lbl">Receiving Intervention</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI EARLY WARNING (NEW) -->
+  <section class="panel">
+    <div class="panel-head"><h3>AI Early Warning</h3><span class="hint">Predictive risk models, with confidence levels</span></div>
+    <div class="grid-4" id="earlyWarningGrid"></div>
+  </section>
+
+  <!-- CURRICULUM PORTFOLIO (EXPANDED) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Curriculum Portfolio</h3><span class="hint">Owned, licensed, and AI-generated content, cost and renewal tracking</span></div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card chart-card">
+        <h4>Owned vs. Licensed Curriculum</h4>
+        <p class="desc">Share of instructional content by source</p>
+        <div class="chart-wrap h-280"><canvas id="chartCurriculumSplit"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Build vs. Buy &mdash; Annual Cost per Student</h4>
+        <p class="desc">Core Subjects, IB, Digital Content, Assessment Banks</p>
+        <div class="chart-wrap h-280"><canvas id="chartBuildBuy"></canvas></div>
+      </div>
+    </div>
+    <div class="card chart-card" style="margin-bottom:16px;">
+      <h4>Content Portfolio Detail</h4>
+      <div class="table-scroll"><table class="dt" id="curriculumTable"></table></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="val">$318</div><div class="lbl">Content Cost / Student</div></div>
+      <div class="stat-box"><div class="val">$4.9M</div><div class="lbl">Total Licensing Cost</div></div>
+      <div class="stat-box"><div class="val">$1.6M</div><div class="lbl">Annual Renewal Due</div></div>
+      <div class="stat-box"><div class="val">62%</div><div class="lbl">Owned Content Share</div></div>
+      <div class="stat-box"><div class="val">$620K</div><div class="lbl">AI Savings Opportunity</div></div>
+    </div>
+  </section>
+
+  <!-- FINANCE (EXPANDED) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Executive Financial Insights</h3><span class="hint">Revenue, expenses, margin, campus comparison, and forecast</span></div>
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="card chart-card"><h4>Revenue by Source</h4><p class="desc">$248.5M total, current year</p><div class="chart-wrap h-260"><canvas id="chartRevenue"></canvas></div></div>
+      <div class="card chart-card">
+        <h4>Expenses by Category (Treemap)</h4>
+        <p class="desc">$238.2M total, current year</p>
+        <div class="treemap" id="expenseTreemap"></div>
+      </div>
+      <div class="card chart-card"><h4>Operating Margin Trend</h4><p class="desc">5-year trend</p><div class="chart-wrap h-260"><canvas id="chartMargin"></canvas></div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card chart-card">
+        <h4>Revenue vs. Expense, 5-Year Trend + Forecast</h4>
+        <p class="desc">Network-wide, $ millions (dashed = AI forecast)</p>
+        <div class="chart-wrap h-300"><canvas id="chartFinance5yr"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Cost per Student by Campus</h4>
+        <p class="desc">Current year, $ per student</p>
+        <div class="chart-wrap h-300"><canvas id="chartCostByCampus"></canvas></div>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h4>Budget Variance by Category</h4>
+      <p class="desc">Actual vs. budget, current fiscal year, $ millions</p>
+      <div class="chart-wrap h-260"><canvas id="chartBudgetVariance"></canvas></div>
+    </div>
+    <div class="stat-row" style="margin-top:16px;">
+      <div class="stat-box"><div class="val">$248.5M</div><div class="lbl">Operating Revenue</div></div>
+      <div class="stat-box"><div class="val">4.2%</div><div class="lbl">Operating Margin</div></div>
+      <div class="stat-box"><div class="val">92 days</div><div class="lbl">Cash on Hand</div></div>
+      <div class="stat-box"><div class="val">$10,592</div><div class="lbl">Cost / Student</div></div>
+    </div>
+  </section>
+
+  <!-- RISK DASHBOARD (EXPANDED → EXECUTIVE RISK CENTER) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Executive Risk Center</h3><span class="hint">Risk matrix across 12 categories, with status, trend, probability and impact</span></div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card heatmap-card" style="padding:18px;overflow-x:auto;">
+        <table class="heatmap" id="riskHeatmap"></table>
+      </div>
+      <div class="card chart-card" style="padding:18px;text-align:center;">
+        <h4>Overall Risk Score</h4>
+        <p class="desc">Composite, weighted across all categories (lower is better)</p>
+        <div class="gauge-box"><canvas id="chartOverallRisk"></canvas><div class="gauge-center"><div class="num" id="overallRiskNum">24</div><div class="lbl">Low Risk</div></div></div>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h4>Executive Risk Matrix</h4>
+      <p class="desc">Current status, trend, probability, impact, and recommended action</p>
+      <div class="table-scroll"><table class="dt" id="riskMatrixTable"></table></div>
+    </div>
+  </section>
+
+  <!-- STRATEGIC PRIORITIES -->
+  <section class="panel">
+    <div class="panel-head"><h3>Strategic Priorities</h3><span class="hint">AI-generated executive insights, refreshed weekly</span></div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </section>
+
+  <!-- AI RECOMMENDATION ENGINE (NEW) -->
+  <section class="panel">
+    <div class="panel-head"><h3>AI Recommendation Engine</h3><span class="hint">Ranked recommendations with estimated ROI</span></div>
+    <div class="insight-grid" id="recEngineGrid"></div>
+  </section>
+
+  <!-- CEO STRATEGIC INITIATIVES (NEW) -->
+  <section class="panel">
+    <div class="panel-head"><h3>CEO Strategic Initiatives</h3><span class="hint">Owner, status, progress, timeline, budget and risk</span></div>
+    <div class="card chart-card">
+      <div class="table-scroll"><table class="dt" id="initiativesTable"></table></div>
+    </div>
+  </section>
+
+  <!-- FUTURE WORKFORCE READINESS (EXPANDED) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Future Workforce Readiness</h3><span class="hint">Career pathways, credentials, and AI-enabled coaching</span></div>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="card chart-card"><h4>Career Pathway Enrollment</h4><div class="chart-wrap h-260"><canvas id="chartPathwaysMini"></canvas></div></div>
+      <div class="card chart-card"><h4>Industry Certifications</h4><div class="chart-wrap h-260"><canvas id="chartCertsMini"></canvas></div></div>
+      <div class="card chart-card" style="text-align:center;">
+        <h4>AI Career Coach Adoption</h4>
+        <div class="gauge-box"><canvas id="chartCoachGauge"></canvas><div class="gauge-center"><div class="num">69%</div><div class="lbl">Adoption</div></div></div>
+      </div>
+    </div>
+    <div class="chip-grid">
+      <div class="card chip-card"><div class="chip-icon">🔖</div><div><div class="chip-title">Skills Passport</div><div class="chip-sub">5,842 credentials issued</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">📜</div><div><div class="chip-title">Digital Credentials</div><div class="chip-sub">6 issuer partners, verified</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">🛒</div><div><div class="chip-title">Talent Marketplace</div><div class="chip-sub">148 employer partners</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">🗺</div><div><div class="chip-title">Longitudinal Learner Record</div><div class="chip-sub">Grade 6 &rarr; employment</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">🤝</div><div><div class="chip-title">Employer Partnerships</div><div class="chip-sub">+22% capacity YoY</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">💼</div><div><div class="chip-title">Internships</div><div class="chip-sub">402 placements this year</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">🧰</div><div><div class="chip-title">Apprenticeships</div><div class="chip-sub">118 active placements</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">📚</div><div><div class="chip-title">Dual Credit</div><div class="chip-sub">64.5% participation</div></div></div>
+      <div class="card chip-card"><div class="chip-icon">🎯</div><div><div class="chip-title">Career Readiness Index</div><div class="chip-sub">78.6 / 100, up 3.4 pt</div></div></div>
+    </div>
+  </section>
+
+  <!-- CEO SCENARIO PLANNING (NEW) -->
+  <section class="panel">
+    <div class="panel-head"><h3>CEO Scenario Planning</h3><span class="hint">Toggle scenarios to model combined projected impact</span></div>
+    <div class="scenario-grid" id="scenarioGrid"></div>
+    <div class="card chart-card" style="margin-top:16px;">
+      <h4>Net Projected Impact</h4>
+      <p class="desc">Combined effect of selected scenarios above</p>
+      <div class="net-effect-bar" id="netEffectBar"></div>
+    </div>
+  </section>
+
+  <!-- BOARD OF DIRECTORS VIEW (EXPANDED) -->
+  <section class="panel">
+    <div class="panel-head"><h3>Board of Directors View</h3><span class="hint">One-page executive summary for board review</span></div>
+    <div class="board-grid">
+      <div class="card board-card">
+        <h4>Top Accomplishments</h4>
+        <ul>
+          <li>100% college acceptance for the Class of 2026, with $107M in scholarships &amp; grants secured.</li>
+          <li>Dual enrollment participation reached 64.5%, exceeding network target.</li>
+          <li>AI Career Coach adoption up 12.1 points year-over-year.</li>
+          <li>Employer partnerships expanded 22%, adding internship and job-shadow capacity.</li>
+          <li>100% of high schools nationally recognized by U.S. News &amp; World Report.</li>
+        </ul>
+      </div>
+      <div class="card board-card">
+        <h4>Major Concerns</h4>
+        <ul>
+          <li>Enrollment growth slowing at 2 campuses; competitive pressure from peer networks.</li>
+          <li>Math proficiency gap widening for economically disadvantaged subgroup.</li>
+          <li>Teacher vacancy rate elevated in STEM and bilingual education roles.</li>
+          <li>Licensing renewal costs rising 9% ahead of next fiscal year.</li>
+          <li>Cybersecurity risk rated Medium; MFA rollout in progress.</li>
+        </ul>
+      </div>
+      <div class="card board-card">
+        <h4>Recommended Board Decisions</h4>
+        <ul>
+          <li>Approve targeted marketing investment for the two slowing-growth campuses.</li>
+          <li>Fund a math intervention pilot for economically disadvantaged students.</li>
+          <li>Accelerate STEM and bilingual teacher hiring incentives for SY 2026-27.</li>
+          <li>Approve curriculum build-vs-buy shift toward owned content to reduce licensing exposure.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:16px;">
+      <div class="card board-card">
+        <h4>Budget Summary</h4>
+        <div class="status-line"><span>Operating Margin</span><span class="pill green">4.2%</span></div>
+        <div class="status-line"><span>Cash on Hand</span><span class="pill green">92 Days</span></div>
+        <div class="status-line"><span>Cost / Student</span><span class="pill amber">$10,592</span></div>
+      </div>
+      <div class="card board-card">
+        <h4>Enrollment Summary</h4>
+        <div class="status-line"><span>Total Enrolled</span><span class="pill blue">23,480</span></div>
+        <div class="status-line"><span>YoY Growth</span><span class="pill green">+3.2%</span></div>
+        <div class="status-line"><span>Yield Rate</span><span class="pill green">34.7%</span></div>
+      </div>
+      <div class="card board-card">
+        <h4>Academic Summary</h4>
+        <div class="status-line"><span>College Readiness</span><span class="pill green">82.4</span></div>
+        <div class="status-line"><span>Math Gap</span><span class="pill amber">Widening</span></div>
+        <div class="status-line"><span>Graduation Rate</span><span class="pill green">97.8%</span></div>
+      </div>
+      <div class="card board-card">
+        <h4>Teacher Summary</h4>
+        <div class="status-line"><span>Retention</span><span class="pill green">87.3%</span></div>
+        <div class="status-line"><span>Open Vacancies</span><span class="pill amber">62</span></div>
+        <div class="status-line"><span>Fully Certified</span><span class="pill green">94.1%</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Prototype developed using publicly available information about Uplift Education (uplifteducation.org).<br>
+  <strong>Public information combined with synthetic data for demonstration.</strong> All KPIs, charts, forecasts, and financial figures are illustrative and not actual results.
+</footer>
+
+<div class="toast" id="toast">Opening print dialog &mdash; choose "Save as PDF" as the destination.</div>
+
+<script>
+/* =========================================================
+   TOKENS & FILTER OPTIONS
+========================================================= */
+const COLORS = { navy:'#002F6C', blue:'#0066B3', gold:'#F2A900', light:'#F5F7FA', white:'#FFFFFF',
+  green:'#1E9E5A', amber:'#D98E04', red:'#C0392B', teal:'#0A8F8F', purple:'#6C4FA0', slate:'#5A6B7B' };
+Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+Chart.defaults.color = COLORS.slate;
+
+const CAMPUSES = ['All Campuses','North Hills','Williams','Hampton','Grand','Summit','Triumph','Meridian','Luna','Wisdom','Infinity'];
+const YEARS = ['2025-26','2024-25','2023-24'];
+function fillSelect(id, values){ document.getElementById(id).innerHTML = values.map(v=>`<option value="${v}">${v}</option>`).join(''); }
+fillSelect('f-campus', CAMPUSES);
+fillSelect('f-year', YEARS);
+
+const CAMPUS_PROFILES = {
+  'North Hills': { mult:1.05, career:81, college:85, grad:98, cte:74, attendance:96.1, teacherRet:89, status:'Top Performer', risk:'green', costPerStudent:10120 },
+  'Williams':    { mult:1.10, career:85, college:88, grad:99, cte:79, attendance:96.8, teacherRet:91, status:'Top Performer', risk:'green', costPerStudent:9840 },
+  'Hampton':     { mult:0.97, career:76, college:80, grad:96, cte:70, attendance:94.8, teacherRet:85, status:'On Track', risk:'green', costPerStudent:10680 },
+  'Grand':       { mult:1.00, career:79, college:82, grad:97, cte:73, attendance:95.3, teacherRet:87, status:'On Track', risk:'green', costPerStudent:10592 },
+  'Summit':      { mult:0.90, career:72, college:75, grad:94, cte:66, attendance:93.4, teacherRet:81, status:'Needs Attention', risk:'amber', costPerStudent:11480 },
+  'Triumph':     { mult:1.02, career:80, college:83, grad:97, cte:75, attendance:95.6, teacherRet:88, status:'On Track', risk:'green', costPerStudent:10310 },
+  'Meridian':    { mult:0.94, career:75, college:78, grad:95, cte:69, attendance:94.1, teacherRet:83, status:'On Track', risk:'amber', costPerStudent:10890 },
+  'Luna':        { mult:0.87, career:69, college:73, grad:92, cte:63, attendance:92.6, teacherRet:78, status:'Needs Attention', risk:'red', costPerStudent:11960 },
+  'Wisdom':      { mult:1.03, career:82, college:84, grad:98, cte:76, attendance:96.0, teacherRet:90, status:'Top Performer', risk:'green', costPerStudent:9960 },
+  'Infinity':    { mult:0.96, career:77, college:79, grad:96, cte:71, attendance:94.9, teacherRet:86, status:'On Track', risk:'green', costPerStudent:10740 }
+};
+
+function strHash(str){ let h=0; for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;} return h; }
+function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+function fmtCount(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtPct(n){ return n.toFixed(1)+'%'; }
+
+function currentFactor(){
+  const campus = document.getElementById('f-campus').value;
+  const year = document.getElementById('f-year').value;
+  const campusFactor = (campus==='All Campuses') ? 1 : (CAMPUS_PROFILES[campus] ? CAMPUS_PROFILES[campus].mult : 1);
+  const yearFactor = year==='2025-26' ? 1 : (year==='2024-25' ? 0.95 : 0.90);
+  return clamp(campusFactor*yearFactor, 0.75, 1.2);
+}
+
+/* =========================================================
+   AI CEO COPILOT
+========================================================= */
+const COPILOT_WINS = [
+  '100% college acceptance sustained for the 20th consecutive year.',
+  'AI Career Coach adoption up 12.1 points, driving stronger career planning engagement.',
+  'Dual enrollment participation at 64.5%, ahead of the 60% network target.',
+  'Employer partnerships grew to 148 organizations, +22% capacity year-over-year.',
+  'Uplift Williams and Uplift Wisdom rank in the top decile network-wide.'
+];
+const COPILOT_RISKS = [
+  'Uplift Luna and Uplift Summit enrollment growth under 1% for two cycles.',
+  'Math proficiency gap widened to 9.8 points for economically disadvantaged students.',
+  'STEM and bilingual teacher vacancy risk elevated for SY 2026-27.',
+  'Facilities spend tracking 6% over budget for the current fiscal year.',
+  'Cybersecurity risk rated Medium; MFA rollout still in progress.'
+];
+const COPILOT_ACTIONS = [
+  'Approve targeted marketing investment for Uplift Luna and Uplift Summit.',
+  'Fund a Grade 6-8 math intervention pilot for economically disadvantaged students.',
+  'Accelerate STEM and bilingual teacher hiring incentives now, ahead of peak season.',
+  'Shift 10% of licensed curriculum spend to owned/AI-generated content.',
+  'Complete MFA rollout across all campuses before next board cycle.'
+];
+const COPILOT_BOARD_TOPICS = [
+  'FY27 budget approval and facilities variance review',
+  'Curriculum build-vs-buy strategy and licensing renewal',
+  'Campus intervention plan: Uplift Luna and Uplift Summit',
+  'AI Career Coach network-wide expansion proposal'
+];
+function renderCopilot(){
+  document.getElementById('copilotWins').innerHTML = COPILOT_WINS.map(w=>`<li>${w}</li>`).join('');
+  document.getElementById('copilotRisks').innerHTML = COPILOT_RISKS.map(w=>`<li>${w}</li>`).join('');
+  document.getElementById('copilotActions').innerHTML = COPILOT_ACTIONS.map(w=>`<li>${w}</li>`).join('');
+  document.getElementById('copilotBoardTopics').innerHTML = COPILOT_BOARD_TOPICS.map(w=>`<li style="font-size:12px;color:rgba(255,255,255,.85);padding:5px 0 5px 18px;position:relative;">${w}</li>`).join('');
+  const d = new Date();
+  document.getElementById('briefingTimestamp').textContent = 'Generated today, 6:15 AM';
+  new Chart(document.getElementById('chartHealthRing'), { type:'doughnut', data:{ datasets:[{ data:[84,16], backgroundColor:[COLORS.gold,'rgba(255,255,255,0.18)'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'78%', animation:{duration:800}, plugins:{legend:{display:false},tooltip:{enabled:false}} } });
+}
+
+/* =========================================================
+   TOP KPIs
+========================================================= */
+const KPI_BASE = [
+  { label:'Enrollment', icon:'🎓', base:23480, type:'count', trend:'up', tv:'3.2%' },
+  { label:'Attendance', icon:'✅', base:95.4, type:'percent', trend:'up', tv:'0.4 pt' },
+  { label:'Graduation Rate', icon:'📜', base:97.8, type:'percent', trend:'up', tv:'0.6 pt' },
+  { label:'College Acceptance', icon:'🏛', base:100, type:'percent', trend:'up', tv:'0.0 pt' },
+  { label:'College Readiness', icon:'🏫', base:82.4, type:'score', trend:'up', tv:'2.1 pt' },
+  { label:'Career Readiness', icon:'🛠', base:78.6, type:'score', trend:'up', tv:'3.4 pt' },
+  { label:'Teacher Retention', icon:'👩‍🏫', base:87.3, type:'percent', trend:'up', tv:'1.8 pt' },
+  { label:'Student Retention', icon:'🧑‍🎓', base:91.6, type:'percent', trend:'down', tv:'0.5 pt' },
+  { label:'Operating Revenue', icon:'💰', base:248.5, type:'dollarM', trend:'up', tv:'5.1%' },
+  { label:'Operating Margin', icon:'📊', base:4.2, type:'percent', trend:'up', tv:'0.3 pt' },
+  { label:'Cash Days', icon:'🏦', base:92, type:'days', trend:'up', tv:'4 days' },
+  { label:'Overall Risk Score', icon:'🛡', base:24, type:'riskscore', trend:'down', tv:'2 pts' }
+];
+function renderKPIs(){
+  const factor = currentFactor();
+  const grid = document.getElementById('kpi-grid');
+  grid.innerHTML = KPI_BASE.map(k=>{
+    let v = k.base*factor, display;
+    if(k.type==='count') display = fmtCount(v);
+    else if(k.type==='percent') display = fmtPct(clamp(v,0,100));
+    else if(k.type==='score') display = clamp(v,0,100).toFixed(1);
+    else if(k.type==='dollarM') display = '$'+v.toFixed(1)+'M';
+    else if(k.type==='days') display = Math.round(v)+' days';
+    else display = Math.round(clamp(v,0,100));
+    return `<div class="card kpi-card">
+      <div class="kpi-top"><div class="kpi-icon">${k.icon}</div><div class="kpi-trend ${k.trend}">${k.trend==='up'?'▲':'▼'} ${k.tv}</div></div>
+      <div class="kpi-value">${display}</div><div class="kpi-label">${k.label}</div></div>`;
+  }).join('');
+}
+
+/* =========================================================
+   NETWORK MAP DOTS
+========================================================= */
+function renderCampusDots(){
+  const g = document.getElementById('campusDots');
+  const base = [[188,88],[196,84],[182,92],[200,90],[190,96],[178,84],[204,86],[184,80],[196,98],[210,92]];
+  g.innerHTML = base.map(p=>`<circle class="campus-dot" cx="${p[0]}" cy="${p[1]}" r="3.4"></circle>`).join('');
+}
+
+/* =========================================================
+   ENROLLMENT TREND
+========================================================= */
+let chartEnrollTrend;
+function buildEnrollTrend(factor){
+  const years = ['2020-21','2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const base = [17900,19100,20300,21600,22550,23480];
+  const data = base.map(v=>Math.round(v*factor));
+  const ctx = document.getElementById('chartEnrollTrend');
+  if(chartEnrollTrend){ chartEnrollTrend.data.datasets[0].data=data; chartEnrollTrend.update(); return; }
+  chartEnrollTrend = new Chart(ctx,{ type:'line', data:{ labels:years, datasets:[{ label:'Enrollment', data, borderColor:COLORS.navy, backgroundColor:'rgba(0,47,108,0.08)', fill:true, tension:.35, pointRadius:3.5, borderWidth:2.5 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{ legend:{display:false}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+      scales:{ y:{ grid:{color:'#EDF1F6'}, ticks:{ callback:v=>fmtCount(v) } }, x:{ grid:{display:false} } } } });
+}
+
+/* =========================================================
+   RADAR BENCHMARK + RANK TABLE + TREND + SPEND/MARGIN
+========================================================= */
+const BENCH_LABELS = ['Enrollment','Student Growth','Graduation','College Readiness','Reading','Math','Teacher Retention','Spending Efficiency','Operating Margin'];
+const BENCH = {
+  'Uplift Education': [88,84,93,90,82,76,87,74,80],
+  'IDEA':             [95,90,88,80,78,74,80,68,84],
+  'Harmony':          [80,70,90,86,84,80,83,80,78],
+  'KIPP Texas':       [86,72,91,88,80,78,79,66,76],
+  'YES Prep':         [62,60,89,92,86,82,85,70,72],
+  'ResponsiveEd':      [70,55,78,68,70,66,72,84,74]
+};
+const BENCH_SPEND = { 'Uplift Education':10592, 'IDEA':11400, 'Harmony':9850, 'KIPP Texas':11890, 'YES Prep':12650, 'ResponsiveEd':9420 };
+const BENCH_MARGIN = { 'Uplift Education':4.2, 'IDEA':5.1, 'Harmony':3.4, 'KIPP Texas':3.9, 'YES Prep':2.6, 'ResponsiveEd':3.1 };
+let chartRadar, chartBenchTrend, chartSpendMargin;
+function buildRadar(){
+  const ctx = document.getElementById('chartRadar');
+  const palette = [COLORS.navy, COLORS.gold, COLORS.blue, COLORS.teal, COLORS.purple, COLORS.amber];
+  const datasets = Object.keys(BENCH).map((org,i)=>({
+    label:org, data:BENCH[org],
+    borderColor:palette[i], backgroundColor:palette[i]+(org==='Uplift Education'?'33':'14'),
+    borderWidth: org==='Uplift Education'?3:1.5, pointRadius:2.5
+  }));
+  chartRadar = new Chart(ctx,{ type:'radar', data:{ labels:BENCH_LABELS, datasets },
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:800},
+      plugins:{ legend:{position:'bottom', labels:{boxWidth:10,font:{size:10}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+      scales:{ r:{ min:0, max:100, grid:{color:'#EDF1F6'}, angleLines:{color:'#EDF1F6'}, ticks:{display:false} } } } });
+}
+function buildRankTable(){
+  const rows = Object.keys(BENCH).map(org=>{
+    const avg = BENCH[org].reduce((a,b)=>a+b,0)/BENCH[org].length;
+    return { org, avg, enroll:BENCH[org][0], grad:BENCH[org][2], college:BENCH[org][3], spend:BENCH_SPEND[org], margin:BENCH_MARGIN[org] };
+  }).sort((a,b)=>b.avg-a.avg);
+  let html = '<thead><tr><th>Rank</th><th>Organization</th><th>Composite Score</th><th>Graduation</th><th>College Readiness</th><th>Cost/Student</th><th>Op. Margin</th></tr></thead><tbody>';
+  rows.forEach((r,i)=>{
+    html += `<tr><td><span class="rank-badge ${i===0?'first':''}">${i+1}</span></td><td><b>${r.org}</b></td><td>${r.avg.toFixed(1)}</td><td>${r.grad}</td><td>${r.college}</td><td>$${fmtCount(r.spend)}</td><td>${r.margin}%</td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('rankTable').innerHTML = html;
+}
+function buildBenchTrend(){
+  const years = ['2023-24','2024-25','2025-26'];
+  const series = { 'Uplift Education':[20300,22550,23480], 'IDEA':[52000,55800,59800], 'KIPP Texas':[31000,32400,33900] };
+  const palette = [COLORS.navy, COLORS.gold, COLORS.blue];
+  const datasets = Object.keys(series).map((org,i)=>({ label:org, data:series[org], borderColor:palette[i], backgroundColor:palette[i], tension:.3, pointRadius:3.5, borderWidth:2.5 }));
+  chartBenchTrend = new Chart(document.getElementById('chartBenchTrend'),{ type:'line', data:{ labels:years, datasets },
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+      scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>fmtCount(v)}}, x:{grid:{display:false}} } } });
+}
+function buildSpendMargin(){
+  const orgs = Object.keys(BENCH_SPEND);
+  chartSpendMargin = new Chart(document.getElementById('chartSpendMargin'),{ type:'bar', data:{ labels:orgs, datasets:[
+    { label:'Cost / Student ($)', data:orgs.map(o=>BENCH_SPEND[o]), backgroundColor:COLORS.blue, borderRadius:6, maxBarThickness:26, yAxisID:'y' },
+    { label:'Operating Margin (%)', data:orgs.map(o=>BENCH_MARGIN[o]), backgroundColor:COLORS.gold, borderRadius:6, maxBarThickness:26, yAxisID:'y1', type:'line', borderColor:COLORS.gold, tension:.3, pointRadius:4 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{position:'left',grid:{color:'#EDF1F6'},ticks:{callback:v=>'$'+fmtCount(v)}}, y1:{position:'right',grid:{display:false},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false},ticks:{font:{size:9.5}}} } } });
+}
+
+/* =========================================================
+   CAMPUS PERFORMANCE
+========================================================= */
+function renderScorecards(){
+  const selected = document.getElementById('f-campus').value;
+  const grid = document.getElementById('scorecardGrid');
+  grid.innerHTML = Object.keys(CAMPUS_PROFILES).map(name=>{
+    const p = CAMPUS_PROFILES[name];
+    const highlight = selected===name ? 'outline:2px solid var(--gold);' : '';
+    return `<div class="card scorecard" style="${highlight}">
+      <div class="scorecard-top"><span class="name">Uplift ${name}</span><span class="dot ${p.risk}"></span></div>
+      <div class="scorecard-metrics">
+        <div>College Readiness <b>${p.college}</b></div>
+        <div>Career Readiness <b>${p.career}</b></div>
+        <div>Graduation <b>${p.grad}%</b></div>
+        <div>Attendance <b>${p.attendance}%</b></div>
+      </div>
+      <div style="margin-top:8px;"><span class="pill ${p.risk==='green'?'green':p.risk==='amber'?'amber':'red'}">${p.status}</span></div>
+    </div>`;
+  }).join('');
+}
+function heatColor(val){ if(val>=88) return COLORS.green; if(val>=78) return COLORS.amber; return COLORS.red; }
+function renderCampusHeatmap(){
+  const table = document.getElementById('campusHeatmap');
+  const metrics = ['career','college','grad','cte'];
+  const labels = { career:'Career Readiness', college:'College Readiness', grad:'Graduation', cte:'CTE Completion' };
+  let html = '<tr><th>Campus</th>'+metrics.map(m=>`<th>${labels[m]}</th>`).join('')+'</tr>';
+  Object.keys(CAMPUS_PROFILES).forEach(name=>{
+    const p = CAMPUS_PROFILES[name];
+    html += `<tr><td class="rowlabel">Uplift ${name}</td>`;
+    metrics.forEach(m=>{ html += `<td><div class="heat-cell" style="background:${heatColor(p[m])}">${p[m]}%</div></td>`; });
+    html += '</tr>';
+  });
+  table.innerHTML = html;
+}
+function renderTopBottom(){
+  const arr = Object.keys(CAMPUS_PROFILES).map(name=>({name, score:(CAMPUS_PROFILES[name].career+CAMPUS_PROFILES[name].college+CAMPUS_PROFILES[name].grad)/3}));
+  arr.sort((a,b)=>b.score-a.score);
+  const top = arr.slice(0,3), bottom = arr.slice(-3).reverse();
+  const listHtml = (title,items,cls) => `<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">${title}</div>` +
+    items.map(it=>`<div class="status-line"><span>Uplift ${it.name}</span><span class="pill ${cls}">${it.score.toFixed(1)}</span></div>`).join('') + '</div>';
+  document.getElementById('topBottomLists').innerHTML = listHtml('Top Performing', top, 'green') + listHtml('Needs Attention', bottom, 'amber');
+}
+
+/* =========================================================
+   ACADEMIC PERFORMANCE
+========================================================= */
+let chartAcademicSubjects, chartReadinessTrend;
+function buildAcademic(factor){
+  const subjects = ['Reading','Math','Science','Social Studies','IB'];
+  const uplift = [79,71,76,81,74].map(v=>Math.round(clamp(v*factor,0,100)));
+  const district = [68,62,65,70,60];
+  const ctx = document.getElementById('chartAcademicSubjects');
+  if(chartAcademicSubjects){ chartAcademicSubjects.data.datasets[0].data=uplift; chartAcademicSubjects.update(); return; }
+  chartAcademicSubjects = new Chart(ctx,{ type:'bar', data:{ labels:subjects, datasets:[
+    { label:'Uplift Education', data:uplift, backgroundColor:COLORS.navy, borderRadius:6, maxBarThickness:34 },
+    { label:'District Average', data:district, backgroundColor:'#C7D3E0', borderRadius:6, maxBarThickness:34 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{min:0,max:100,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+}
+function buildReadinessTrend(factor){
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const college = [72,75,78,80,82.4].map(v=>Math.round(clamp(v*factor,0,100)));
+  const career = [64,68,72,75,78.6].map(v=>Math.round(clamp(v*factor,0,100)));
+  const ctx = document.getElementById('chartReadinessTrend');
+  if(chartReadinessTrend){ chartReadinessTrend.data.datasets[0].data=college; chartReadinessTrend.data.datasets[1].data=career; chartReadinessTrend.update(); return; }
+  chartReadinessTrend = new Chart(ctx,{ type:'line', data:{ labels:years, datasets:[
+    { label:'College Readiness', data:college, borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:.35, pointRadius:3.5, borderWidth:2.5 },
+    { label:'Career Readiness', data:career, borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:.35, pointRadius:3.5, borderWidth:2.5 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{min:0,max:100,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+}
+
+/* =========================================================
+   STUDENT GROWTH
+========================================================= */
+function buildGrowth(){
+  const grades = ['PK-2','3-5','6-8','9-10','11-12'];
+  const growth = [72,76,68,74,80];
+  let ctx = document.getElementById('chartGrowthGrade');
+  new Chart(ctx,{ type:'bar', data:{ labels:grades, datasets:[{ label:'Growth Index', data:growth, backgroundColor:COLORS.blue, borderRadius:6, maxBarThickness:36 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:0,max:100,grid:{color:'#EDF1F6'}}, x:{grid:{display:false}} } } });
+
+  const subgroups = ['Econ. Disadvantaged','English Learners','Special Education','Gifted'];
+  const sgGrowth = [69,64,61,84];
+  ctx = document.getElementById('chartGrowthSubgroup');
+  new Chart(ctx,{ type:'bar', data:{ labels:subgroups, datasets:[{ label:'Growth Index', data:sgGrowth, backgroundColor:[COLORS.teal,COLORS.purple,COLORS.amber,COLORS.gold], borderRadius:6, maxBarThickness:36 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:0,max:100,grid:{color:'#EDF1F6'}}, x:{grid:{display:false},ticks:{font:{size:10}}} } } });
+
+  const gapLabels = ['Reading Gap','Math Gap','College Readiness Gap','Graduation Gap'];
+  const gaps = [6.2,9.8,7.1,3.4];
+  ctx = document.getElementById('chartGaps');
+  new Chart(ctx,{ type:'bar', data:{ labels:gapLabels, datasets:[{ label:'Gap (pts)', data:gaps, backgroundColor:COLORS.red, borderRadius:6, maxBarThickness:36 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:0,max:15,grid:{color:'#EDF1F6'}}, x:{grid:{display:false},ticks:{font:{size:10}}} } } });
+}
+
+/* =========================================================
+   GRADUATION
+========================================================= */
+let chartGradTrend, chartCredPathway;
+function buildGraduation(factor){
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const grad = [95.1,95.8,96.6,97.2,97.8].map(v=>Math.round(clamp(v*factor,0,100)*10)/10);
+  const accept = [96,97,98,99,100].map(v=>Math.round(clamp(v*factor,0,100)));
+  const ctx = document.getElementById('chartGradTrend');
+  if(chartGradTrend){ chartGradTrend.data.datasets[0].data=grad; chartGradTrend.data.datasets[1].data=accept; chartGradTrend.update(); return; }
+  chartGradTrend = new Chart(ctx,{ type:'line', data:{ labels:years, datasets:[
+    { label:'Graduation Rate', data:grad, borderColor:COLORS.navy, backgroundColor:COLORS.navy, tension:.35, pointRadius:3.5, borderWidth:2.5 },
+    { label:'College Acceptance', data:accept, borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:.35, pointRadius:3.5, borderWidth:2.5 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{min:90,max:100,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+}
+function buildCredPathway(factor){
+  const labels = ['Industry Certs','IB Completion','Dual Enrollment','Career Pathway Completion'];
+  const data = [3214,58,64.5,71.3].map((v,i)=> i===0 ? Math.round(v*factor) : Math.round(clamp(v*factor,0,100)*10)/10);
+  const ctx = document.getElementById('chartCredPathway');
+  if(chartCredPathway){ chartCredPathway.data.datasets[0].data=data; chartCredPathway.update(); return; }
+  chartCredPathway = new Chart(ctx,{ type:'bar', data:{ labels, datasets:[{ label:'Value', data, backgroundColor:[COLORS.blue,COLORS.teal,COLORS.gold,COLORS.purple], borderRadius:6, maxBarThickness:40 }]},
+    options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ x:{grid:{color:'#EDF1F6'}}, y:{grid:{display:false}} } } });
+}
+
+/* =========================================================
+   ENROLLMENT FUNNEL
+========================================================= */
+function buildFunnel(){
+  const labels = ['Leads','Applications','Lottery Entries','Accepted','Registered','Enrolled'];
+  const values = [28400,19100,16200,12800,10900,9850];
+  new Chart(document.getElementById('chartFunnel'),{ type:'bar', data:{ labels, datasets:[{ label:'Students', data:values, backgroundColor:COLORS.blue, borderRadius:6, maxBarThickness:34 }]},
+    options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ x:{grid:{color:'#EDF1F6'},ticks:{callback:v=>fmtCount(v)}}, y:{grid:{display:false}} } } });
+
+  const years = ['2023-24','2024-25','2025-26'];
+  const leads = [24800,26500,28400], enrolled = [8600,9300,9850];
+  new Chart(document.getElementById('chartFunnelTrend'),{ type:'bar', data:{ labels:years, datasets:[
+    { label:'Leads', data:leads, backgroundColor:'#C7D3E0', borderRadius:6, maxBarThickness:30 },
+    { label:'Enrolled', data:enrolled, backgroundColor:COLORS.gold, borderRadius:6, maxBarThickness:30 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>fmtCount(v)}}, x:{grid:{display:false}} } } });
+}
+
+/* =========================================================
+   STUDENT RETENTION
+========================================================= */
+function buildRetention(){
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26','2026-27 (proj.)'];
+  const actual = [88.4,89.2,90.1,90.9,91.6,null];
+  const proj = [null,null,null,null,91.6,92.3];
+  new Chart(document.getElementById('chartRetentionTrend'),{ type:'line', data:{ labels:years, datasets:[
+    { label:'Actual', data:actual, borderColor:COLORS.navy, backgroundColor:COLORS.navy, tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true },
+    { label:'AI Forecast', data:proj, borderColor:COLORS.gold, backgroundColor:COLORS.gold, borderDash:[6,4], tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{min:80,max:95,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false},ticks:{font:{size:9.5}}} } } });
+
+  new Chart(document.getElementById('chartWithdrawReasons'),{ type:'doughnut', data:{ labels:['Relocation','Academic Fit','Transportation','Financial','Other'], datasets:[{ data:[34,22,18,14,12], backgroundColor:[COLORS.navy,COLORS.blue,COLORS.gold,COLORS.teal,COLORS.purple], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} } } });
+}
+
+/* =========================================================
+   TEACHER DASHBOARD
+========================================================= */
+function buildTeacherCharts(){
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const ret = [81.2,83.0,85.1,86.4,87.3];
+  new Chart(document.getElementById('chartTeacherRetention'),{ type:'line', data:{ labels:years, datasets:[{ label:'Retention', data:ret, borderColor:COLORS.blue, backgroundColor:'rgba(0,102,179,0.1)', fill:true, tension:.35, pointRadius:3.5, borderWidth:2.5 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:75,max:92,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+
+  const stages = ['Applicants','Screened','Interviewed','Offered','Hired'];
+  const pipe = [2840,1620,940,410,286];
+  new Chart(document.getElementById('chartHiringPipeline'),{ type:'bar', data:{ labels:stages, datasets:[{ label:'Candidates', data:pipe, backgroundColor:COLORS.teal, borderRadius:6, maxBarThickness:30 }]},
+    options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ x:{grid:{color:'#EDF1F6'}}, y:{grid:{display:false}} } } });
+
+  new Chart(document.getElementById('chartTeacherPerf'),{ type:'doughnut', data:{ labels:['Exemplary','Proficient','Developing','Needs Improvement'], datasets:[{ data:[28,52,16,4], backgroundColor:[COLORS.green,COLORS.blue,COLORS.amber,COLORS.red], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} } } });
+}
+function buildTeacherTables(){
+  const top = [
+    ['J. Alvarez','Uplift Williams','Science','98.4'],
+    ['M. Chen','Uplift North Hills','Mathematics','97.9'],
+    ['D. Okafor','Uplift Wisdom','English/ELA','97.5'],
+    ['R. Patel','Uplift Triumph','Healthcare CTE','97.1'],
+    ['S. Whitfield','Uplift Grand','IB Diploma','96.8']
+  ];
+  document.getElementById('topTeachersTable').innerHTML = '<thead><tr><th>Teacher</th><th>Campus</th><th>Subject</th><th>Score</th></tr></thead><tbody>'+
+    top.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill green">${r[3]}</span></td></tr>`).join('')+'</tbody>';
+
+  const risk = [
+    ['A. Douglas','Uplift Luna','Mathematics','High'],
+    ['K. Martinez','Uplift Summit','Special Education','High'],
+    ['T. Nguyen','Uplift Meridian','Science','Medium'],
+    ['B. Ford','Uplift Hampton','Bilingual/ESL','Medium'],
+    ['L. Simmons','Uplift Infinity','English/ELA','Medium']
+  ];
+  const cls = { High:'red', Medium:'amber' };
+  document.getElementById('riskTeachersTable').innerHTML = '<thead><tr><th>Teacher</th><th>Campus</th><th>Subject</th><th>Attrition Risk</th></tr></thead><tbody>'+
+    risk.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${cls[r[3]]}">${r[3]}</span></td></tr>`).join('')+'</tbody>';
+}
+
+/* =========================================================
+   STUDENT SUCCESS
+========================================================= */
+function buildStudentSuccess(){
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const att = [93.8,94.3,94.8,95.1,95.4];
+  new Chart(document.getElementById('chartAttendance'),{ type:'line', data:{ labels:years, datasets:[{ label:'Attendance', data:att, borderColor:COLORS.navy, backgroundColor:'rgba(0,47,108,0.08)', fill:true, tension:.35, pointRadius:3.5, borderWidth:2.5 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:90,max:98,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+
+  new Chart(document.getElementById('chartMTSS'),{ type:'doughnut', data:{ labels:['Tier 1 (Core)','Tier 2 (Targeted)','Tier 3 (Intensive)'], datasets:[{ data:[76,17,7], backgroundColor:[COLORS.green,COLORS.amber,COLORS.red], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} } } });
+
+  const val = 7.3;
+  new Chart(document.getElementById('chartRiskGauge'),{ type:'doughnut', data:{ datasets:[{ data:[val,100-val], backgroundColor:[COLORS.red,'#E9EDF3'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, rotation:-90, circumference:180, cutout:'75%', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{enabled:false}} } });
+}
+
+/* =========================================================
+   AI EARLY WARNING (NEW)
+========================================================= */
+const EARLY_WARNING = [
+  { name:'Students Likely to Struggle', metric:'1,840 students', conf:88 },
+  { name:'Graduation Risk', metric:'612 seniors flagged', conf:91 },
+  { name:'Attendance Risk', metric:'2,110 students', conf:84 },
+  { name:'Reading Risk (Gr. 3-8)', metric:'1,360 students', conf:87 },
+  { name:'Math Risk (Gr. 3-8)', metric:'1,980 students', conf:89 },
+  { name:'Teacher Attrition Risk', metric:'214 teachers', conf:79 },
+  { name:'Enrollment Decline Risk', metric:'2 campuses', conf:76 },
+  { name:'Budget Overrun Risk', metric:'Facilities category', conf:72 }
+];
+function renderEarlyWarning(){
+  document.getElementById('earlyWarningGrid').innerHTML = EARLY_WARNING.map(w=>`
+    <div class="card warn-card">
+      <div class="warn-top"><span class="name">${w.name}</span><span class="conf">${w.conf}%</span></div>
+      <div class="warn-sub">${w.metric} &middot; AI confidence</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${w.conf}%;"></div></div>
+    </div>`).join('');
+}
+
+/* =========================================================
+   CURRICULUM PORTFOLIO (EXPANDED)
+========================================================= */
+function buildCurriculum(){
+  new Chart(document.getElementById('chartCurriculumSplit'),{ type:'doughnut', data:{ labels:['Owned Curriculum','Licensed Curriculum'], datasets:[{ data:[62,38], backgroundColor:[COLORS.navy,COLORS.gold], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} } } });
+
+  const labels = ['Core Subjects','IB','Digital Content','Assessment Banks'];
+  new Chart(document.getElementById('chartBuildBuy'),{ type:'bar', data:{ labels, datasets:[
+    { label:'Build (Owned)', data:[142,58,96,64], backgroundColor:COLORS.navy, borderRadius:6, maxBarThickness:26 },
+    { label:'Buy (Licensed)', data:[188,210,134,102], backgroundColor:COLORS.gold, borderRadius:6, maxBarThickness:26 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>'$'+v}}, x:{grid:{display:false}} } } });
+
+  const rows = [
+    ['Core Subjects (K-12)','Owned','$1.42M','N/A &mdash; Owned',fmtCount(21400),'&mdash;'],
+    ['IB Diploma Programme','Licensed','$1.05M','Jun 2027',fmtCount(3900),'$1.05M'],
+    ['Digital Content Platform','Licensed','$960K','Aug 2026',fmtCount(23480),'$960K'],
+    ['Assessment Banks','Licensed','$610K','Jan 2027',fmtCount(23480),'$610K'],
+    ['AI-Generated Supplemental Content','Owned / AI','$340K','N/A &mdash; Owned',fmtCount(18200),'&mdash;'],
+    ['World Languages','Licensed','$280K','May 2027',fmtCount(9600),'$280K']
+  ];
+  document.getElementById('curriculumTable').innerHTML = '<thead><tr><th>Content Area</th><th>Type</th><th>Cost</th><th>Renewal Date</th><th>Students Served</th><th>Annual Licensing Spend</th></tr></thead><tbody>'+
+    rows.map(r=>`<tr><td>${r[0]}</td><td><span class="pill ${r[1].includes('Owned')?'blue':'amber'}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')+'</tbody>';
+}
+
+/* =========================================================
+   FINANCE (EXPANDED)
+========================================================= */
+function buildFinance(){
+  new Chart(document.getElementById('chartRevenue'),{ type:'doughnut', data:{ labels:['State','Federal','ESSER','Grants','Donations','Other'], datasets:[{ data:[158.0,28.5,12.0,22.0,18.0,10.0], backgroundColor:[COLORS.navy,COLORS.blue,COLORS.red,COLORS.gold,COLORS.teal,COLORS.purple], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:9,font:{size:9.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8, callbacks:{label:c=>c.label+': $'+c.parsed+'M'}} } } });
+
+  const expenses = [
+    { label:'Instruction', val:132.0, color:COLORS.navy },
+    { label:'Special Education', val:27.4, color:COLORS.blue },
+    { label:'Facilities', val:22.8, color:COLORS.gold },
+    { label:'Administration', val:20.6, color:COLORS.teal },
+    { label:'Technology', val:15.8, color:COLORS.purple },
+    { label:'Transportation', val:11.4, color:COLORS.amber },
+    { label:'Food Services', val:8.2, color:COLORS.red }
+  ];
+  const total = expenses.reduce((a,e)=>a+e.val,0);
+  document.getElementById('expenseTreemap').innerHTML = expenses.map(e=>{
+    const pct = e.val/total;
+    return `<div class="treemap-cell" style="background:${e.color};flex-grow:${pct*100};flex-basis:${pct*100}%;min-width:100px;">
+      <div class="tm-label">${e.label}</div><div class="tm-val">$${e.val}M</div></div>`;
+  }).join('');
+
+  const years = ['2021-22','2022-23','2023-24','2024-25','2025-26'];
+  const margin = [2.8,3.1,3.6,3.9,4.2];
+  new Chart(document.getElementById('chartMargin'),{ type:'bar', data:{ labels:years, datasets:[{ label:'Operating Margin', data:margin, backgroundColor:COLORS.green, borderRadius:6, maxBarThickness:34 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{min:0,max:6,grid:{color:'#EDF1F6'},ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}} } } });
+
+  const yearsF = ['2021-22','2022-23','2023-24','2024-25','2025-26','2026-27 (proj.)'];
+  const revenue5 = [198,212,226,238,248.5,null];
+  const expense5 = [193,206,218,229,238.2,null];
+  const revenueProj = [null,null,null,null,248.5,260.8];
+  const expenseProj = [null,null,null,null,238.2,251.4];
+  new Chart(document.getElementById('chartFinance5yr'),{ type:'line', data:{ labels:yearsF, datasets:[
+    { label:'Revenue ($M)', data:revenue5, borderColor:COLORS.navy, backgroundColor:COLORS.navy, tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true },
+    { label:'Expenses ($M)', data:expense5, borderColor:COLORS.red, backgroundColor:COLORS.red, tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true },
+    { label:'Revenue Forecast', data:revenueProj, borderColor:COLORS.navy, backgroundColor:COLORS.navy, borderDash:[6,4], tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true },
+    { label:'Expense Forecast', data:expenseProj, borderColor:COLORS.red, backgroundColor:COLORS.red, borderDash:[6,4], tension:.3, pointRadius:3.5, borderWidth:2.5, spanGaps:true }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>'$'+v+'M'}}, x:{grid:{display:false},ticks:{font:{size:9.5}}} } } });
+
+  const campusNames = Object.keys(CAMPUS_PROFILES);
+  new Chart(document.getElementById('chartCostByCampus'),{ type:'bar', data:{ labels:campusNames.map(n=>'Uplift '+n), datasets:[{ label:'Cost / Student', data:campusNames.map(n=>CAMPUS_PROFILES[n].costPerStudent), backgroundColor:COLORS.teal, borderRadius:6, maxBarThickness:26 }]},
+    options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>'$'+fmtCount(v)}}, x:{grid:{display:false},ticks:{font:{size:9}}} } } });
+
+  const bvLabels = ['Instruction','Special Ed','Facilities','Administration','Technology','Transportation','Food Services'];
+  const budget = [128.0,26.0,21.5,19.8,14.5,11.0,8.0];
+  const actual = [132.0,27.4,22.8,20.6,15.8,11.4,8.2];
+  new Chart(document.getElementById('chartBudgetVariance'),{ type:'bar', data:{ labels:bvLabels, datasets:[
+    { label:'Budget', data:budget, backgroundColor:'#C7D3E0', borderRadius:6, maxBarThickness:26 },
+    { label:'Actual', data:actual, backgroundColor:COLORS.navy, borderRadius:6, maxBarThickness:26 }
+  ]}, options:{ responsive:true, maintainAspectRatio:false, animation:{duration:700},
+    plugins:{ legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} },
+    scales:{ y:{grid:{color:'#EDF1F6'},ticks:{callback:v=>'$'+v+'M'}}, x:{grid:{display:false},ticks:{font:{size:10}}} } } });
+}
+
+/* =========================================================
+   RISK CENTER (EXPANDED)
+========================================================= */
+const RISK_CATEGORIES = [
+  { name:'Enrollment', score:31, trend:'up', prob:38, impact:'High', action:'Launch retention marketing at Luna and Summit' },
+  { name:'Funding', score:29, trend:'flat', prob:34, impact:'High', action:'Diversify revenue via grants and philanthropy' },
+  { name:'Teacher Retention', score:36, trend:'down', prob:41, impact:'Medium', action:'Expand retention incentive program' },
+  { name:'Academic Performance', score:19, trend:'down', prob:22, impact:'Medium', action:'Sustain current literacy and math initiatives' },
+  { name:'Compliance', score:14, trend:'flat', prob:15, impact:'Low', action:'Maintain current audit cadence' },
+  { name:'Cybersecurity', score:44, trend:'up', prob:48, impact:'High', action:'Complete MFA rollout network-wide' },
+  { name:'Facilities', score:24, trend:'flat', prob:27, impact:'Medium', action:'Review facilities vendor contracts' },
+  { name:'Transportation', score:21, trend:'down', prob:19, impact:'Low', action:'Monitor route efficiency post-optimization' },
+  { name:'Technology', score:27, trend:'flat', prob:25, impact:'Medium', action:'Accelerate infrastructure refresh cycle' },
+  { name:'Special Education', score:23, trend:'down', prob:20, impact:'Medium', action:'Expand SpEd staffing at high-need campuses' },
+  { name:'Attendance', score:18, trend:'down', prob:17, impact:'Low', action:'Continue attendance recovery outreach' },
+  { name:'Behavior', score:20, trend:'flat', prob:21, impact:'Low', action:'Expand MTSS Tier 2 behavior supports' }
+];
+function riskLevelColor(s){ if(s<25) return COLORS.green; if(s<45) return COLORS.amber; return COLORS.red; }
+function riskLevelLabel(s){ if(s<25) return 'Low'; if(s<45) return 'Medium'; return 'High'; }
+function buildRiskHeatmap(){
+  let html = '<tr><th>Risk Category</th><th>Level</th></tr>';
+  RISK_CATEGORIES.forEach(r=>{
+    html += `<tr><td class="rowlabel">${r.name}</td><td><div class="heat-cell" style="background:${riskLevelColor(r.score)}">${riskLevelLabel(r.score)} (${r.score})</div></td></tr>`;
+  });
+  document.getElementById('riskHeatmap').innerHTML = html;
+}
+function buildOverallRiskGauge(){
+  const avg = Math.round(RISK_CATEGORIES.reduce((a,r)=>a+r.score,0)/RISK_CATEGORIES.length);
+  document.getElementById('overallRiskNum').textContent = avg;
+  new Chart(document.getElementById('chartOverallRisk'),{ type:'doughnut', data:{ datasets:[{ data:[avg,100-avg], backgroundColor:[riskLevelColor(avg),'#E9EDF3'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, rotation:-90, circumference:180, cutout:'75%', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{enabled:false}} } });
+}
+function buildRiskMatrixTable(){
+  const trendArrow = { up:'▲ Rising', down:'▼ Improving', flat:'▬ Stable' };
+  const trendCls = { up:'red', down:'green', flat:'blue' };
+  const impactCls = { High:'red', Medium:'amber', Low:'green' };
+  let html = '<thead><tr><th>Category</th><th>Status</th><th>Trend</th><th>Probability</th><th>Impact</th><th>Recommended Action</th></tr></thead><tbody>';
+  RISK_CATEGORIES.forEach(r=>{
+    html += `<tr><td><b>${r.name}</b></td><td><span class="pill ${r.score<25?'green':r.score<45?'amber':'red'}">${riskLevelLabel(r.score)}</span></td>
+      <td><span class="pill ${trendCls[r.trend]}">${trendArrow[r.trend]}</span></td><td>${r.prob}%</td>
+      <td><span class="pill ${impactCls[r.impact]}">${r.impact}</span></td><td>${r.action}</td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('riskMatrixTable').innerHTML = html;
+}
+
+/* =========================================================
+   STRATEGIC PRIORITIES
+========================================================= */
+const INSIGHTS = [
+  { icon:'📉', title:'Enrollment Slowing at Two Campuses', text:'Uplift Luna and Uplift Summit show enrollment growth below 1% for two consecutive cycles.', action:'Approve targeted marketing spend' },
+  { icon:'📖', title:'Reading Proficiency Improving', text:'Network-wide reading proficiency is up 4.1 points year-over-year, outpacing the district average.', action:'Scale current literacy model' },
+  { icon:'📐', title:'Math Gap Widening', text:'The math proficiency gap for economically disadvantaged students widened to 9.8 points this year.', action:'Fund targeted intervention pilot' },
+  { icon:'🧑‍🏫', title:'Teacher Hiring Risk', text:'STEM and bilingual education roles show the highest vacancy risk heading into SY 2026-27.', action:'Approve hiring incentive package' },
+  { icon:'🏫', title:'Campus Requiring Intervention', text:'Uplift Luna is flagged across academic, attendance, and teacher retention indicators.', action:'Schedule leadership review' },
+  { icon:'💵', title:'Budget Variance Detected', text:'Facilities spend is tracking 6% over budget for the current fiscal year.', action:'Review facilities contracts' },
+  { icon:'🎁', title:'Grant Opportunity Identified', text:'A new federal Workforce Pell-aligned grant fits Uplift\'s Healthcare and IT pathway expansion plans.', action:'Assign grants team to apply' },
+  { icon:'🛠', title:'Career Readiness Improving', text:'Career readiness index rose 3.4 points, led by Healthcare and Information Technology pathways.', action:'Expand employer partnerships' },
+  { icon:'⭐', title:'High-Performing Principals', text:'Uplift Williams and Uplift Wisdom leadership rank in the top decile network-wide this year.', action:'Consider for network mentorship roles' },
+  { icon:'🤖', title:'AI Coaching Adoption Accelerating', text:'AI Career Coach usage rose 12.1 points, with resume review sessions up 27% this semester.', action:'Expand rollout to middle school' }
+];
+function renderInsights(){
+  document.getElementById('insightGrid').innerHTML = INSIGHTS.map(i=>`
+    <div class="card insight-card">
+      <div class="insight-emoji">${i.icon}</div>
+      <div><div class="insight-title">${i.title}</div><div class="insight-text">${i.text}</div><span class="insight-action">${i.action}</span></div>
+    </div>`).join('');
+}
+
+/* =========================================================
+   AI RECOMMENDATION ENGINE (NEW)
+========================================================= */
+const RECOMMENDATIONS = [
+  { title:'Increase Intervention for Grade 6 Reading', text:'Deploy targeted small-group reading intervention for 640 Grade 6 students below benchmark.', roi:'+4.1 pt proficiency' },
+  { title:'Expand Healthcare Career Pathway', text:'Add Healthcare pathway sections at 3 additional campuses given 18% YoY demand growth.', roi:'+860 students served' },
+  { title:'Reduce Licensed Curriculum Costs', text:'Shift Digital Content licensing toward owned and AI-generated equivalents over 24 months.', roi:'+$620K savings' },
+  { title:'Increase Teacher Retention Incentives', text:'Expand stipends for STEM and bilingual roles at highest-attrition-risk campuses.', roi:'+4.5 pt retention' },
+  { title:'Focus Professional Development in STEM', text:'Reallocate 30% of network PD budget toward STEM instructional coaching.', roi:'+3.2 pt math growth' },
+  { title:'Prioritize Two Campuses Needing Support', text:'Deploy leadership coaching and academic support teams to Uplift Luna and Uplift Summit.', roi:'+6 pt composite score' },
+  { title:'Forecast Enrollment for Next Semester', text:'AI model projects 24,150 enrolled students for Spring 2026-27, a 2.9% increase.', roi:'92% forecast confidence' }
+];
+function renderRecEngine(){
+  document.getElementById('recEngineGrid').innerHTML = RECOMMENDATIONS.map(r=>`
+    <div class="card rec-card">
+      <div class="rec-top"><span class="rec-title">${r.title}</span><span class="roi-badge">${r.roi}</span></div>
+      <div class="rec-text">${r.text}</div>
+    </div>`).join('');
+}
+
+/* =========================================================
+   CEO STRATEGIC INITIATIVES (NEW)
+========================================================= */
+const INITIATIVES = [
+  { name:'Academic Excellence', owner:'Chief Academic Officer', status:'On Track', progress:74, timeline:'SY25-26 &ndash; SY27-28', budget:'$3.4M', risk:'Low' },
+  { name:'College Readiness', owner:'VP, College &amp; Career', status:'On Track', progress:81, timeline:'SY24-25 &ndash; SY26-27', budget:'$1.8M', risk:'Low' },
+  { name:'Career Readiness', owner:'VP, Workforce Partnerships', status:'On Track', progress:68, timeline:'SY25-26 &ndash; SY27-28', budget:'$2.1M', risk:'Medium' },
+  { name:'Teacher Excellence', owner:'Chief Talent Officer', status:'At Risk', progress:52, timeline:'SY25-26 &ndash; SY26-27', budget:'$4.6M', risk:'Medium' },
+  { name:'Financial Sustainability', owner:'Chief Financial Officer', status:'On Track', progress:77, timeline:'SY24-25 &ndash; SY28-29', budget:'$1.2M', risk:'Low' },
+  { name:'Technology Modernization', owner:'Chief Information Officer', status:'On Track', progress:63, timeline:'SY25-26 &ndash; SY27-28', budget:'$5.8M', risk:'Medium' },
+  { name:'AI Adoption', owner:'Chief Innovation Officer', status:'On Track', progress:58, timeline:'SY25-26 &ndash; SY26-27', budget:'$2.6M', risk:'Medium' },
+  { name:'Student Wellbeing', owner:'Chief Student Services Officer', status:'On Track', progress:71, timeline:'SY24-25 &ndash; SY26-27', budget:'$3.0M', risk:'Low' },
+  { name:'Operational Excellence', owner:'Chief Operating Officer', status:'Behind', progress:41, timeline:'SY25-26 &ndash; SY27-28', budget:'$2.9M', risk:'High' }
+];
+function renderInitiatives(){
+  const statusCls = { 'On Track':'green', 'At Risk':'amber', 'Behind':'red' };
+  const riskCls = { Low:'green', Medium:'amber', High:'red' };
+  let html = '<thead><tr><th>Initiative</th><th>Owner</th><th>Status</th><th>Progress</th><th>Timeline</th><th>Budget</th><th>Risk</th></tr></thead><tbody>';
+  INITIATIVES.forEach(i=>{
+    html += `<tr><td><b>${i.name}</b></td><td>${i.owner}</td><td><span class="pill ${statusCls[i.status]}">${i.status}</span></td>
+      <td style="min-width:120px;"><div class="progress-track"><div class="progress-fill" style="width:${i.progress}%;"></div></div><div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${i.progress}%</div></td>
+      <td>${i.timeline}</td><td>${i.budget}</td><td><span class="pill ${riskCls[i.risk]}">${i.risk}</span></td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('initiativesTable').innerHTML = html;
+}
+
+/* =========================================================
+   WORKFORCE READINESS (condensed)
+========================================================= */
+function buildWorkforceMini(){
+  const labels = ['Healthcare','Business','IT','Engineering','Teaching','Adv. Mfg.','Arts','Hospitality'];
+  const values = [3120,2680,2950,2410,1560,1180,1340,980];
+  new Chart(document.getElementById('chartPathwaysMini'),{ type:'bar', data:{ labels, datasets:[{ label:'Enrolled', data:values, backgroundColor:COLORS.blue, borderRadius:6, maxBarThickness:22 }]},
+    options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8}},
+      scales:{ x:{grid:{color:'#EDF1F6'}}, y:{grid:{display:false},ticks:{font:{size:10}}} } } });
+
+  new Chart(document.getElementById('chartCertsMini'),{ type:'doughnut', data:{ labels:['Microsoft','AWS','Adobe','CompTIA','Google','NCCER'], datasets:[{ data:[1080,620,460,540,300,214], backgroundColor:[COLORS.navy,COLORS.blue,COLORS.gold,COLORS.teal,COLORS.purple,COLORS.amber], borderColor:'#fff', borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', animation:{duration:700}, plugins:{ legend:{position:'bottom',labels:{boxWidth:9,font:{size:9.5}}}, tooltip:{backgroundColor:COLORS.navy,padding:10,cornerRadius:8} } } });
+
+  new Chart(document.getElementById('chartCoachGauge'),{ type:'doughnut', data:{ datasets:[{ data:[69,31], backgroundColor:[COLORS.gold,'#E9EDF3'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, rotation:-90, circumference:180, cutout:'75%', animation:{duration:700}, plugins:{legend:{display:false},tooltip:{enabled:false}} } });
+}
+
+/* =========================================================
+   CEO SCENARIO PLANNING (NEW, interactive)
+========================================================= */
+const SCENARIOS = [
+  { id:'enroll5', title:'What If Enrollment Drops 5%?', desc:'Simulates a 5% network-wide enrollment decline due to competitive pressure.', revenue:-12.4, margin:-1.8, enrollment:-1174, academic:0 },
+  { id:'funding3', title:'What If State Funding Decreases 3%?', desc:'Simulates a 3% reduction in per-pupil state funding allocation.', revenue:-4.7, margin:-1.9, enrollment:0, academic:0 },
+  { id:'retention10', title:'What If Teacher Retention Improves 10%?', desc:'Simulates a 10-point improvement in teacher retention network-wide.', revenue:2.1, margin:0.8, enrollment:0, academic:2.4 },
+  { id:'aicurriculum20', title:'What If AI Reduces Curriculum Costs 20%?', desc:'Simulates a 20% reduction in licensed curriculum spend via AI-generated content.', revenue:0.98, margin:0.4, enrollment:0, academic:0.3 }
+];
+function fmtSigned(v, suffix){ const s = v>0?'+':''; return s+v.toFixed(1)+suffix; }
+function renderScenarios(){
+  document.getElementById('scenarioGrid').innerHTML = SCENARIOS.map(s=>`
+    <div class="card scenario-card" id="card-${s.id}">
+      <div class="scenario-top">
+        <span class="scenario-title">${s.title}</span>
+        <label class="switch"><input type="checkbox" id="chk-${s.id}"><span class="slider"></span></label>
+      </div>
+      <div class="scenario-desc">${s.desc}</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="val" style="color:${s.revenue>=0?'var(--green)':'var(--red)'}">${fmtSigned(s.revenue,'M')}</div><div class="lbl">Revenue Impact</div></div>
+        <div class="stat-box"><div class="val" style="color:${s.margin>=0?'var(--green)':'var(--red)'}">${fmtSigned(s.margin,' pt')}</div><div class="lbl">Margin Impact</div></div>
+      </div>
+    </div>`).join('');
+  SCENARIOS.forEach(s=>{
+    document.getElementById('chk-'+s.id).addEventListener('change', recomputeScenarios);
+  });
+  recomputeScenarios();
+}
+function recomputeScenarios(){
+  let revenue=0, margin=0, enrollment=0, academic=0, activeCount=0;
+  SCENARIOS.forEach(s=>{
+    const chk = document.getElementById('chk-'+s.id);
+    const card = document.getElementById('card-'+s.id);
+    if(chk.checked){
+      revenue+=s.revenue; margin+=s.margin; enrollment+=s.enrollment; academic+=s.academic;
+      card.classList.add('active'); activeCount++;
+    } else {
+      card.classList.remove('active');
+    }
+  });
+  document.getElementById('netEffectBar').innerHTML = `
+    <div class="stat-box"><div class="val" style="color:${revenue>=0?'var(--green)':'var(--red)'}">${fmtSigned(revenue,'M')}</div><div class="lbl">Net Revenue Impact</div></div>
+    <div class="stat-box"><div class="val" style="color:${margin>=0?'var(--green)':'var(--red)'}">${fmtSigned(margin,' pt')}</div><div class="lbl">Net Margin Impact</div></div>
+    <div class="stat-box"><div class="val" style="color:${enrollment>=0?'var(--green)':'var(--red)'}">${enrollment>=0?'+':''}${fmtCount(enrollment)}</div><div class="lbl">Net Enrollment Impact</div></div>
+    <div class="stat-box"><div class="val" style="color:${academic>=0?'var(--green)':'var(--red)'}">${fmtSigned(academic,' pt')}</div><div class="lbl">Net Academic Impact</div></div>
+    <div class="stat-box"><div class="val">${activeCount}</div><div class="lbl">Scenarios Applied</div></div>`;
+}
+
+/* =========================================================
+   EXPORT / TOAST
+========================================================= */
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>{ window.print(); }, 400);
+  setTimeout(()=>{ toast.classList.remove('show'); }, 3500);
+});
+
+/* =========================================================
+   MASTER RENDER
+========================================================= */
+function renderFilterDependent(){
+  const factor = currentFactor();
+  document.getElementById('currentYearChip').textContent = 'SY ' + document.getElementById('f-year').value;
+  renderKPIs();
+  buildEnrollTrend(factor);
+  buildAcademic(factor);
+  buildReadinessTrend(factor);
+  buildGraduation(factor);
+  buildCredPathway(factor);
+  renderScorecards();
+}
+
+function renderOnce(){
+  renderCopilot();
+  renderCampusDots();
+  buildRadar();
+  buildRankTable();
+  buildBenchTrend();
+  buildSpendMargin();
+  renderCampusHeatmap();
+  renderTopBottom();
+  buildGrowth();
+  buildFunnel();
+  buildRetention();
+  buildTeacherCharts();
+  buildTeacherTables();
+  buildStudentSuccess();
+  renderEarlyWarning();
+  buildCurriculum();
+  buildFinance();
+  buildRiskHeatmap();
+  buildOverallRiskGauge();
+  buildRiskMatrixTable();
+  renderInsights();
+  renderRecEngine();
+  renderInitiatives();
+  buildWorkforceMini();
+  renderScenarios();
+}
+
+['f-campus','f-year'].forEach(id=>document.getElementById(id).addEventListener('change', renderFilterDependent));
+
+renderFilterDependent();
+renderOnce();
+</script>
+</body>
+</html>
